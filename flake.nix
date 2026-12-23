@@ -40,7 +40,7 @@
             '';
           };
 
-          fuguruma = pkgs.buildGoModule {
+          fuguruma = pkgs.buildGo126Module {
             pname = "fuguruma";
             inherit version;
             src = lib.fileset.toSource {
@@ -88,7 +88,7 @@
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            go
+            go_1_26 # same release series as CI and go.mod
             gopls
             gotools # goimports etc.
             govulncheck
