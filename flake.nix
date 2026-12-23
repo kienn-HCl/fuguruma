@@ -40,7 +40,7 @@
             '';
           };
 
-          fuguruma = pkgs.buildGoModule {
+          fuguruma = pkgs.buildGo126Module {
             pname = "fuguruma";
             inherit version;
             src = lib.fileset.toSource {
@@ -56,7 +56,7 @@
             };
             # Update after changing go.mod/go.sum: set to lib.fakeHash, run
             # `nix build`, and copy the hash from the error message.
-            vendorHash = "sha256-Lj0qsRUUnvyCU5ZbsWVVysOjB0MEzvpXeTiByaJiwtM=";
+            vendorHash = "sha256-B9UM/m+MUP4ZFKn/XQsnpLNIopqUJ1N206rbpQyI8vE=";
             subPackages = [ "cmd/fuguruma" ];
             env.CGO_ENABLED = 0;
             ldflags = [
@@ -88,7 +88,7 @@
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            go
+            go_1_26 # same release series as CI and go.mod
             gopls
             gotools # goimports etc.
             govulncheck
